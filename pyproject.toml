@@ -1,0 +1,30 @@
+[project]
+name = "ioc-enrichment-bot"
+version = "0.1.0"
+description = "IOC enrichment bot for SOC analysts, threat hunters, and incident responders."
+authors = [{ name = "Senior Security Engineer" }]
+dependencies = [
+    "typer[all]",
+    "pydantic[email]",
+    "httpx",
+    "rich",
+    "python-dotenv",
+    "pydantic-settings",
+    "fastapi",
+    "uvicorn",
+    "jinja2",
+    "sqlalchemy",
+    "asyncpg",
+    "aiosqlite"
+]
+requires-python = ">=3.11"
+
+[project.scripts]
+enrich = "cli.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
